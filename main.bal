@@ -9,10 +9,9 @@ service / on new http:Listener(9090) {
         return {"message": msg, "len": msg.length()};
     }
 
-    resource function get headers(http:Request req) returns json {
-        return {
-            "authorization": req.getHeader("Authorization"),
-            "forwardedAuthorization": req.getHeader("X-Forwarded-Authorization")
-        };
+    resource function get headers(http:Request req) returns json|error {
+        string a = check req.getHeader("Authorization");
+        string f = check req.getHeader("X-Forwarded-Authorization");
+        return {"authorization": a, "forwardedAuthorization": f};
     }
 }
