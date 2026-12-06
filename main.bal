@@ -8,4 +8,11 @@ service / on new http:Listener(9090) {
     resource function get echo(string msg = "none") returns json {
         return {"message": msg, "len": msg.length()};
     }
+
+    resource function get headers(http:Request req) returns json {
+        return {
+            "authorization": req.getHeader("Authorization"),
+            "forwardedAuthorization": req.getHeader("X-Forwarded-Authorization")
+        };
+    }
 }
