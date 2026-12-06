@@ -1,0 +1,6 @@
+[package]
+org = "holl0whunter"
+name = "choreo_echo"
+version = "0.1.0"
+title = "choreo-echo"
+distribution = "2201.14.1"
